@@ -1,64 +1,169 @@
-﻿<!DOCTYPE html>
-<html>
+<!DOCTYPE html>
+<html lang="hr">
   <head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Slagalica - Puzzle igra</title>
 	<style type="text/css">
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
 		body {
-			background-color: #F5F5DC;	
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+			min-height: 100vh;
+			padding: 2rem;
 		}
-			
-		.button-start {
-			-moz-box-shadow:inset 0px 1px 0px 0px #fed897;
-			-webkit-box-shadow:inset 0px 1px 0px 0px #fed897;
-			box-shadow:inset 0px 1px 0px 0px #fed897;
-			background:-webkit-gradient( linear, left top, left bottom, color-stop(0.05, #f6b33d), color-stop(1, #d29105) );
-			background:-moz-linear-gradient( center top, #f6b33d 5%, #d29105 100% );
-			filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#f6b33d', endColorstr='#d29105');
-			background-color:#f6b33d;
-			-webkit-border-top-left-radius:42px;
-			-moz-border-radius-topleft:42px;
-			border-top-left-radius:42px;
-			-webkit-border-top-right-radius:42px;
-			-moz-border-radius-topright:42px;
-			border-top-right-radius:42px;
-			-webkit-border-bottom-right-radius:42px;
-			-moz-border-radius-bottomright:42px;
-			border-bottom-right-radius:42px;
-			-webkit-border-bottom-left-radius:42px;
-			-moz-border-radius-bottomleft:42px;
-			border-bottom-left-radius:42px;
-			text-indent:-1px;
-			border:1px solid #eda933;
-			display:inline-block;
-			color:#ffffff;
-			font-family:Arial;
-			font-size:18px;
-			font-weight:bold;
-			font-style:normal;
-			height:60px;
-			line-height:60px;
-			width:98px;
-			text-decoration:none;
-			text-align:center;
-			text-shadow:1px 1px 0px #cd8a15;
+
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
 		}
-		.button-start:hover {
-			background:-webkit-gradient( linear, left top, left bottom, color-stop(0.05, #d29105), color-stop(1, #f6b33d) );
-			background:-moz-linear-gradient( center top, #d29105 5%, #f6b33d 100% );
-			filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#d29105', endColorstr='#f6b33d');
-			background-color:#d29105;
-		}.button-start:active {
-			position:relative;
-			top:1px;
+
+		h1 {
+			text-align: center;
+			color: white;
+			font-size: 2.5rem;
+			margin-bottom: 2rem;
+			text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+		}
+
+		.game-wrapper {
+			display: flex;
+			gap: 2rem;
+			justify-content: center;
+			align-items: flex-start;
+			flex-wrap: wrap;
 		}
 
 		#mainDiv {
-			float: left;
-			margin: 20px;
-		}			
+			background: white;
+			padding: 1.5rem;
+			border-radius: 20px;
+			box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+		}
+
+		#mainCanvas {
+			border-radius: 10px;
+			display: block;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+		}
 			
 		#sideDiv {
-			float: left;
-			margin: 20px;	
+			background: rgba(255, 255, 255, 0.95);
+			padding: 1.5rem;
+			border-radius: 20px;
+			box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1.5rem;
+		}
+
+		.button-start {
+			display: inline-block;
+			padding: 1rem 2.5rem;
+			background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+			color: white;
+			font-size: 1.3em;
+			font-weight: 700;
+			text-decoration: none;
+			border-radius: 50px;
+			border: none;
+			box-shadow: 0 6px 20px rgba(17, 153, 142, 0.4);
+			transition: all 0.3s ease;
+			cursor: pointer;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+		}
+
+		.button-start:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 25px rgba(17, 153, 142, 0.6);
+			background: linear-gradient(135deg, #38ef7d 0%, #11998e 100%);
+		}
+
+		.button-start:active {
+			transform: translateY(0);
+		}
+
+		#shuffleDiv {
+			width: 100%;
+		}
+
+		#successDiv {
+			width: 100%;
+			padding: 1rem;
+			background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+			border-radius: 15px;
+			animation: celebrate 0.5s ease-in-out;
+		}
+
+		@keyframes celebrate {
+			0%, 100% { transform: scale(1); }
+			50% { transform: scale(1.1); }
+		}
+
+		#successDiv h1 {
+			color: white;
+			font-size: 1.5rem;
+			margin: 0;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+		}
+
+		.image-selector {
+			display: flex;
+			flex-direction: column;
+			gap: 0.75rem;
+			align-items: center;
+			width: 100%;
+		}
+
+		.image-selector a {
+			display: block;
+			border-radius: 8px;
+			overflow: hidden;
+			transition: all 0.3s ease;
+			box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+			flex-shrink: 0;
+		}
+
+		.image-selector a:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 5px 20px rgba(17, 153, 142, 0.5);
+		}
+
+		.image-selector img {
+			display: block;
+			width: 60px;
+			height: auto;
+		}
+
+		@media (max-width: 768px) {
+			body {
+				padding: 1rem;
+			}
+
+			h1 {
+				font-size: 1.8rem;
+			}
+
+			.game-wrapper {
+				flex-direction: column;
+				align-items: center;
+			}
+
+			#mainDiv {
+				padding: 1rem;
+			}
+
+			#mainCanvas {
+				max-width: 100%;
+				height: auto;
+			}
 		}
 	</style>
 		
@@ -155,26 +260,27 @@
 	</script>
   </head>
   <body>
-	<div>
-		<h1>SLAGALICA (alpha)</h1>
-	</div>
+	<div class="container">
+		<h1>SLAGALICA</h1>
 		
-	<div id="mainDiv">
-		<canvas id="mainCanvas" width="500" height="400"></canvas>
-	</div>
-	<div id="sideDiv">
-		<div id="shuffleDiv">
-			<a href="javascript:shuffle();" class="button-start">START</a>
-		</div>
-		<div id="successDiv" style="visibility: hidden;">
-			<h1>BRAVO!!!!<h1>
-		</div>
-		<div>
-			<a href="index.html?imageNo=0"><img alt="pic0" src="image0.jpg" width="80" height="60" /></a>
-			<br />
-			<a href="index.html?imageNo=1"><img alt="pic0" src="image1.jpg" width="60" height="80" /></a>
-			<br />
-			<a href="index.html?imageNo=2"><img alt="pic0" src="image2.jpg" width="60" height="60" /></a>
+		<div class="game-wrapper">
+			<div id="mainDiv">
+				<canvas id="mainCanvas" width="500" height="400"></canvas>
+			</div>
+			
+			<div id="sideDiv">
+				<div id="shuffleDiv">
+					<a href="javascript:shuffle();" class="button-start">Start</a>
+				</div>
+				<div id="successDiv" style="visibility: hidden;">
+					<h1>BRAVO!</h1>
+				</div>
+				<div class="image-selector">
+					<a href="index.html?imageNo=0"><img alt="pic0" src="image0.jpg" width="80" height="60" /></a>
+					<a href="index.html?imageNo=1"><img alt="pic1" src="image1.jpg" width="60" height="80" /></a>
+					<a href="index.html?imageNo=2"><img alt="pic2" src="image2.jpg" width="60" height="60" /></a>
+				</div>
+			</div>
 		</div>
 	</div>
 

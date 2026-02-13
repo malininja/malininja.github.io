@@ -1,16 +1,148 @@
 <!DOCTYPE html>
-<html>
+<html lang="hr">
 
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Č Ć Dž Đ - Hrvatski pravopis</title>
   <style type="text/css">
-    html * {
-      font-size: 1.1em !important;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      text-align: center;
+      color: #667eea;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .exercise-item {
+      background: white;
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
     }
 
     span {
       display: inline-block;
-      width: 220px;
+      min-width: 220px;
+      font-size: 1.2em;
+      color: #333;
+      font-weight: 500;
+    }
+
+    span b {
+      color: #e74c3c;
+      font-size: 1em;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 0.8rem 1rem;
+      font-size: 1.1em;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    input[type="button"] {
+      padding: 1rem 2.5rem;
+      font-size: 1.1em;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      font-family: inherit;
+    }
+
+    input[type="button"]:first-of-type {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    input[type="button"]:first-of-type:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    input[type="button"]:last-of-type {
+      background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+      color: white;
+    }
+
+    input[type="button"]:last-of-type:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(86, 171, 47, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 2rem 1.5rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .exercise-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      span {
+        min-width: auto;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
     }
   </style>
 
@@ -107,14 +239,20 @@
 </head>
 
 <body>
-</body>
-<div ng-app="hrvatski">
-  <div ng-controller="cdController">
-    <div ng-repeat="data in datas">
+  <div class="container" ng-app="hrvatski" ng-controller="cdController">
+    <h1>Hrvatski pravopis</h1>
+    <p class="subtitle">Vježba: Č Ć Dž Đ ije je</p>
+
+    <div class="exercise-item" ng-repeat="data in datas">
       <span ng-bind-html="data.replaced"></span>
-      =
-      <input ng-model="data.result" ng-style="{'background-color':data.color}" />
+      <span>=</span>
+      <input type="text" ng-model="data.result" ng-style="{'background-color':data.color}" placeholder="Upiši riječ..." />
     </div>
 
-    <input type="button" value="provjeri" ng-click="validate()" </div> <input type="button" value="ponovno"
-      ng-click="setNewData()" </div> </div> </html>
+    <div class="button-group">
+      <input type="button" value="Provjeri" ng-click="validate()" />
+      <input type="button" value="Ponovno" ng-click="setNewData()" />
+    </div>
+  </div>
+</body>
+</html>
