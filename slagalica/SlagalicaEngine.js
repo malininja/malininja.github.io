@@ -224,8 +224,9 @@ function GameEngine(props) {
 	}
 
 	self.canvas.addEventListener("click", function (event) {
-		x = event.pageX - self.canvas.offsetLeft;
-		y = event.pageY - self.canvas.offsetTop;
+		var rect = self.canvas.getBoundingClientRect();
+		var x = (event.clientX - rect.left) * (self.canvas.width / rect.width);
+		var y = (event.clientY - rect.top) * (self.canvas.height / rect.height);
 		self.clickPixel(x, y);
 	});
 
